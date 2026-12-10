@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0
+
+Built for Hytale 0.8.0 and needs it. Settings and the journal are unchanged, so updating is a jar swap.
+
+- Mounts read the new mount controller types of 0.8.0. Minecarts, seats and beds keep their ids. Boats, new in
+  0.8.0, count as the mount `Boat`.
+- NPC kinds read the NPC type from the new NPC component.
+- Biome and zone reads go through the player's own map tracker, where 0.8.0 moved it.
+- Crafted counts stay right under 0.8.0. Each craft event names the size of the whole batch, so the count follows how
+  many items of the batch actually finished.
+
 ## 1.3.0
 
 Three more mods and one more generic kind. Updating is a jar swap.

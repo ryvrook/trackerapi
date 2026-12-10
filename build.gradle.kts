@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "dev.ryvrook"
-version = "1.3.0"
+version = "1.4.0"
 
 java {
     toolchain {
@@ -14,7 +14,7 @@ java {
 // Which Hytale server artifact to compile against. Defaults live in gradle.properties
 // and can be overridden with -Phytale_channel=release -Phytale_version=0.7.0
 val hytaleChannel = (project.findProperty("hytale_channel") as String?)?.trim() ?: "release"
-val hytaleVersion = (project.findProperty("hytale_version") as String?)?.trim() ?: "0.7.1"
+val hytaleVersion = (project.findProperty("hytale_version") as String?)?.trim() ?: "0.8.0"
 require(hytaleChannel == "release" || hytaleChannel == "pre-release") {
     "hytale_channel must be \"release\" or \"pre-release\", got \"$hytaleChannel\""
 }

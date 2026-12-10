@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.entity.entities.ProjectileComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.interaction.event.InteractionChainStartEvent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.ryvrook.trackerapi.Services;
 import dev.ryvrook.trackerapi.api.Actor;
 import dev.ryvrook.trackerapi.api.EventKind;
@@ -116,7 +116,7 @@ public final class ProjectileLandSystem extends EntityEventSystem<EntityStore, I
             if (legacy != null && legacy.getProjectileAssetName() != null) {
                 return legacy.getProjectileAssetName();
             }
-            NPCEntity npc = store.getComponent(projectile, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(projectile, NPCComponent.getComponentType());
             if (npc != null) {
                 return npc.getNPCTypeId();
             }

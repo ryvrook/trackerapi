@@ -9,7 +9,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import dev.ryvrook.trackerapi.Services;
@@ -45,7 +45,7 @@ public final class TameSystem extends RefSystem<EntityStore> {
 
     @Override
     public Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 
     @Override
@@ -56,7 +56,7 @@ public final class TameSystem extends RefSystem<EntityStore> {
         }
         long start = System.nanoTime();
         try {
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             Role role = npc != null ? npc.getRole() : null;
             if (role == null || !role.isRoleChangeRequested()) {
                 return; // a chunk unload, not a role change
@@ -90,7 +90,7 @@ public final class TameSystem extends RefSystem<EntityStore> {
         }
         long start = System.nanoTime();
         try {
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             UUID animal = CombatReads.uuidOf(store, ref);
             if (npc == null || animal == null) {
                 return;

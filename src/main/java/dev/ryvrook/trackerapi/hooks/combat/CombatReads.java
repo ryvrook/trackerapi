@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageCause;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.ryvrook.trackerapi.api.Actor;
 import org.joml.Vector3d;
 
@@ -57,7 +57,7 @@ final class CombatReads {
         if (player != null) {
             return Actor.player(player.getUuid(), player.getUsername());
         }
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc != null) {
             return Actor.creature(uuidOf(store, ref), npc.getNPCTypeId());
         }

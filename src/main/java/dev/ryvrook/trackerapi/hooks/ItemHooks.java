@@ -25,7 +25,7 @@ import com.hypixel.hytale.server.core.modules.projectile.component.ImpactModifie
 import com.hypixel.hytale.server.core.plugin.PluginBase;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.ryvrook.trackerapi.Services;
 import dev.ryvrook.trackerapi.api.Actor;
 import dev.ryvrook.trackerapi.api.EventKind;
@@ -408,7 +408,7 @@ public final class ItemHooks implements HookSet {
             if (player != null) {
                 return Actor.player(player.getUuid(), player.getUsername());
             }
-            NPCEntity npc = store.getComponent(target, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(target, NPCComponent.getComponentType());
             if (npc != null) {
                 UUIDComponent id = store.getComponent(target, UUIDComponent.getComponentType());
                 return Actor.creature(id != null ? id.getUuid() : null, npc.getNPCTypeId());

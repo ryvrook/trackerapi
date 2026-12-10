@@ -8,7 +8,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.ryvrook.trackerapi.Services;
 import dev.ryvrook.trackerapi.api.EventKind;
 import dev.ryvrook.trackerapi.api.event.CreatureRemoved;
@@ -18,7 +18,7 @@ import dev.ryvrook.trackerapi.util.Guard;
 import org.joml.Vector3d;
 
 /**
- * CREATURE_SPAWNED and CREATURE_REMOVED, a {@code RefSystem} over {@code NPCEntity} because no spawn event
+ * CREATURE_SPAWNED and CREATURE_REMOVED, a {@code RefSystem} over {@code NPCComponent} because no spawn event
  * exists (the Chronicle NpcSpawnSystem). Only {@code AddReason.SPAWN} and {@code RemoveReason.REMOVE}
  * count. {@code LOAD} and {@code UNLOAD} are creatures travelling with their chunk, and a role change (a
  * tame, a boss phase) unloads and loads the entity too, so counting those would make every restart look
@@ -33,7 +33,7 @@ public final class CreatureLifeSystem extends RefSystem<EntityStore> {
 
     @Override
     public Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 
     @Override
@@ -44,7 +44,7 @@ public final class CreatureLifeSystem extends RefSystem<EntityStore> {
         }
         long start = System.nanoTime();
         try {
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (npc == null) {
                 return;
             }
@@ -67,7 +67,7 @@ public final class CreatureLifeSystem extends RefSystem<EntityStore> {
         }
         long start = System.nanoTime();
         try {
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (npc == null) {
                 return;
             }

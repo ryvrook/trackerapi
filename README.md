@@ -15,7 +15,7 @@ Hytale server 0.7.0 release or newer, tested on 0.7.1, and Java 25. No client mo
 
 Put `TrackerAPI-1.3.0.jar` in the server's `mods` folder and start the server, or run
 `/plugin load Ryvrook:TrackerAPI`. The log should say
-`TrackerAPI 1.3.0 set up, 53 hooks registered, 0 unsupported, 77 kinds tracked, journal on`. Settings go to
+`TrackerAPI 1.4.0 set up, 53 hooks registered, 0 unsupported, 77 kinds tracked, journal on`. Settings go to
 `mods/Ryvrook_TrackerAPI/TrackerAPI.json`.
 
 On first boot it reads the Feats and Chronicle Stats player files it finds next door and seeds its counters

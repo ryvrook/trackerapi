@@ -164,8 +164,23 @@ class MmoBindingTest {
         return Handles.intOf(api("listenerCount").invoke(), -1);
     }
 
+    /**
+     * Since 0.8.0 the PlayerRef constructor builds a WorldMapTracker that subscribes to the running server's
+     * event bus, so a test makes the object without its constructor and sets only what the binding reads.
+     */
     private static PlayerRef playerRef(UUID uuid) {
-        return new PlayerRef(null, uuid, "Alder", "en", null, null);
+        try {
+            java.lang.reflect.Field f = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
+            f.setAccessible(true);
+            sun.misc.Unsafe unsafe = (sun.misc.Unsafe) f.get(null);
+            PlayerRef ref = (PlayerRef) unsafe.allocateInstance(PlayerRef.class);
+            java.lang.reflect.Field id = PlayerRef.class.getDeclaredField("uuid");
+            id.setAccessible(true);
+            id.set(ref, uuid);
+            return ref;
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     private void xp(UUID uuid, String skill, long amount, int before, int after) throws Throwable {

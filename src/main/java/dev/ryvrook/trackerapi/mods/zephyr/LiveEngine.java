@@ -7,7 +7,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.ryvrook.trackerapi.api.Actor;
 import dev.ryvrook.trackerapi.facts.WorldTasks;
 
@@ -51,7 +51,7 @@ final class LiveEngine implements Engine {
             if (player != null) {
                 return Actor.player(player.getUuid(), player.getUsername());
             }
-            NPCEntity npc = store.getComponent(entity, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(entity, NPCComponent.getComponentType());
             if (npc != null) {
                 return Actor.creature(null, npc.getNPCTypeId());
             }

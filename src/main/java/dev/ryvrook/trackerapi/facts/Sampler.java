@@ -310,7 +310,8 @@ public final class Sampler {
         String biome = null;
         if (!mapOff && player != null) {
             try {
-                WorldMapTracker map = player.getWorldMapTracker();
+                PlayerRef mapOwner = store.getComponent(ref, PlayerRef.getComponentType());
+                WorldMapTracker map = mapOwner == null ? null : mapOwner.getWorldMapTracker();
                 if (map != null) {
                     WorldMapTracker.ZoneDiscoveryInfo info = map.getCurrentZone();
                     if (info != null) {

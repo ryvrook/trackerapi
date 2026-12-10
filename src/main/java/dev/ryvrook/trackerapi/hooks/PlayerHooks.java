@@ -16,9 +16,10 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.EntityEventSystem;
 import com.hypixel.hytale.component.system.RefChangeSystem;
 import com.hypixel.hytale.event.EventPriority;
-import com.hypixel.hytale.protocol.BlockMountType;
 import com.hypixel.hytale.protocol.GameMode;
-import com.hypixel.hytale.protocol.MountController;
+import com.hypixel.hytale.protocol.MovementControllerType;
+import com.hypixel.hytale.builtin.mounts.vehicle.BoatComponent;
+import com.hypixel.hytale.builtin.mounts.vehicle.MinecartComponent;
 import com.hypixel.hytale.protocol.Packet;
 import com.hypixel.hytale.protocol.packets.interface_.ChatMessage;
 import com.hypixel.hytale.server.core.asset.type.portalworld.PortalType;
@@ -46,7 +47,7 @@ import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.WorldMapTracker;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.ryvrook.trackerapi.Services;
 import dev.ryvrook.trackerapi.api.Actor;
 import dev.ryvrook.trackerapi.api.EventKind;
@@ -588,7 +589,7 @@ public final class PlayerHooks implements HookSet {
         }
         String type = null;
         try {
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             type = npc == null ? null : npc.getNPCTypeId();
         } catch (RuntimeException | LinkageError ignored) {
             // not an NPC this server knows
@@ -871,6 +872,36 @@ public final class PlayerHooks implements HookSet {
             publish(ref, component, store, false);
         }
 
+        /**
+         * Names a ride that is not a creature. Since 0.8.0 one controller type covers carts, boats, seats and beds,
+         * and a boat passenger reports Passenger, so the vehicle's own component decides that case.
+         */
+        static String vehicleId(MountedComponent component, Ref<EntityStore> mount, Store<EntityStore> store) {
+            MovementControllerType type = component.getMovementControllerType();
+            if (type == MovementControllerType.Minecart) {
+                return "Minecart";
+            }
+            if (type == MovementControllerType.Boat) {
+                return "Boat";
+            }
+            if (type == MovementControllerType.Seat || type == MovementControllerType.Bed) {
+                return type.name();
+            }
+            if (mount != null && mount.isValid() && mount.getStore() == store) {
+                try {
+                    if (store.getComponent(mount, BoatComponent.getComponentType()) != null) {
+                        return "Boat";
+                    }
+                    if (store.getComponent(mount, MinecartComponent.getComponentType()) != null) {
+                        return "Minecart";
+                    }
+                } catch (RuntimeException | LinkageError ignored) {
+                    // no vehicle components on this mount
+                }
+            }
+            return null;
+        }
+
         private void publish(Ref<EntityStore> ref, MountedComponent component, Store<EntityStore> store, boolean mounted) {
             if (!s.publisher.wants(EventKind.MOUNT_CHANGED)) {
                 return;
@@ -887,20 +918,14 @@ public final class PlayerHooks implements HookSet {
                 if (mount != null && mount.isValid() && mount.getStore() == store) {
                     entity = uuidOf(mount, store);
                     try {
-                        NPCEntity npc = store.getComponent(mount, NPCEntity.getComponentType());
+                        NPCComponent npc = store.getComponent(mount, NPCComponent.getComponentType());
                         typeId = npc == null ? null : npc.getNPCTypeId();
                     } catch (RuntimeException | LinkageError ignored) {
                         // fall back to the controller
                     }
                 }
                 if (typeId == null) {
-                    MountController controller = component.getControllerType();
-                    BlockMountType seat = component.getBlockMountType();
-                    if (controller == MountController.Minecart) {
-                        typeId = "Minecart";
-                    } else if (seat != null) {
-                        typeId = seat.name();
-                    }
+                    typeId = vehicleId(component, mount, store);
                 }
                 s.publisher.publish(new MountChanged(s.header(PlayerEventSystem.worldName(store), pr.getUuid()),
                         mounted, typeId, entity));
